@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#1A1A2E">
+<title>Le Subjonctif au Travail – Quiz A2/B1 · Lectio</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --dk:#1A1A2E;--indigo:#2D2D5E;--violet:#4A3A8A;--lavender:#7A6ABE;
+  --lilac:#D8D4F0;--cream:#F7F6FA;--ink:#12100E;
+  --green:#1A5C2E;--glt:#EDF5EF;
+  --red:#A02020;--rlt:#FBEAE8;
+  --amber:#9A6010;--alt:#FDF3DC;--abd:#D4A830;
+  --bord:#DDD8F0;--muted:#7A7090;
+  --sh:0 2px 16px rgba(26,26,46,.10);--r:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:"DM Sans",system-ui,sans-serif;background:var(--cream);color:var(--ink);min-height:100vh;}
+/* header */
+header{background:var(--dk);padding:16px 20px 14px;display:flex;align-items:center;gap:14px;}
+.hl{width:44px;height:44px;border-radius:10px;background:var(--violet);display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex-shrink:0;}
+.ht h1{font-family:"Playfair Display",serif;font-size:1.2rem;color:#fff;line-height:1.2;}
+.ht p{font-size:.78rem;color:var(--lilac);margin-top:2px;}
+.hb{margin-left:auto;background:var(--violet);color:#fff;font-size:.72rem;font-weight:700;padding:4px 10px;border-radius:20px;white-space:nowrap;}
+/* progress */
+#pw{background:var(--dk);display:none;}
+.pt{height:4px;background:rgba(255,255,255,.15);}
+#pb{height:100%;background:var(--lavender);transition:width .4s;}
+.pi{display:flex;justify-content:space-between;padding:6px 20px 10px;}
+.pi span{font-size:.75rem;color:var(--lilac);}
+/* main */
+main{max-width:700px;margin:0 auto;padding:20px 16px 40px;}
+/* cards */
+.card{background:#fff;border-radius:var(--r);box-shadow:var(--sh);padding:20px;border:1px solid var(--bord);margin-bottom:16px;}
+/* home hero */
+.hero{background:linear-gradient(135deg,var(--dk),var(--indigo));border-radius:var(--r);padding:28px 24px;color:#fff;margin-bottom:16px;text-align:center;}
+.hero h2{font-family:"Playfair Display",serif;font-size:1.45rem;margin-bottom:6px;}
+.hero p{font-size:.88rem;color:var(--lilac);line-height:1.5;}
+.pills{display:flex;gap:8px;justify-content:center;margin-top:12px;flex-wrap:wrap;}
+.pill{background:rgba(255,255,255,.12);border-radius:20px;padding:4px 12px;font-size:.78rem;color:#fff;}
+/* gram */
+#gbtn{width:100%;background:transparent;border:none;cursor:pointer;padding:14px 18px;display:flex;align-items:center;gap:10px;font-family:"DM Sans",sans-serif;font-size:.9rem;font-weight:600;color:var(--indigo);}
+.garr{margin-left:auto;transition:transform .25s;}
+#gbtn.open .garr{transform:rotate(90deg);}
+#gbody{display:none;padding:14px 18px 18px;border-top:1px solid var(--bord);font-size:.83rem;line-height:1.65;}
+#gbody h4{color:var(--indigo);font-size:.84rem;margin:10px 0 5px;}
+#gbody h4:first-child{margin-top:0;}
+#gbody ul{margin-left:16px;margin-bottom:6px;}
+#gbody li{margin-bottom:2px;}
+#gbody table{width:100%;border-collapse:collapse;font-size:.8rem;margin-top:5px;}
+#gbody th{background:var(--lilac);color:var(--indigo);padding:5px 8px;text-align:left;}
+#gbody td{padding:4px 8px;border-bottom:1px solid #ede8f8;}
+.hlb{background:var(--alt);border-left:3px solid var(--abd);padding:8px 12px;border-radius:4px;margin:6px 0;}
+/* name inputs */
+.nfields{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;}
+.nfields input{flex:1;min-width:130px;padding:10px 13px;border:1.5px solid var(--bord);border-radius:8px;font-family:"DM Sans",sans-serif;font-size:.91rem;color:var(--ink);background:var(--cream);}
+.nfields input:focus{outline:none;border-color:var(--violet);}
+#nerr{font-size:.8rem;color:var(--red);margin-top:6px;display:none;}
+/* theme list */
+.thl{display:flex;flex-direction:column;gap:7px;margin-top:10px;}
+.thr{display:flex;align-items:center;gap:9px;font-size:.85rem;}
+.thc{margin-left:auto;font-size:.77rem;color:var(--muted);}
+/* btn start */
+#btnstart{width:100%;background:var(--indigo);color:#fff;border:none;padding:14px;border-radius:var(--r);font-family:"DM Sans",sans-serif;font-size:1rem;font-weight:700;cursor:pointer;box-shadow:0 4px 14px rgba(45,45,94,.3);transition:background .15s;}
+#btnstart:hover{background:var(--violet);}
+/* question screen */
+.qmeta{display:flex;align-items:center;gap:8px;margin-bottom:12px;}
+.qbadge{background:var(--indigo);color:#fff;font-size:.72rem;font-weight:700;padding:3px 10px;border-radius:20px;}
+.qthlbl{font-size:.78rem;color:var(--muted);}
+#qtext{font-size:1.05rem;font-weight:600;line-height:1.55;margin-bottom:16px;}
+#qtext em{color:var(--indigo);font-style:normal;font-weight:800;}
+/* options */
+#opts{display:flex;flex-direction:column;gap:9px;}
+.opt{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;background:var(--cream);border:2px solid var(--bord);border-radius:10px;cursor:pointer;font-family:"DM Sans",sans-serif;font-size:.93rem;text-align:left;color:var(--ink);transition:background .12s,border-color .12s;}
+.opt:hover:not([disabled]){background:var(--lilac);border-color:var(--lavender);}
+.opt[disabled]{cursor:default;}
+.ltr{min-width:28px;height:28px;border-radius:50%;background:var(--violet);color:#fff;font-weight:700;font-size:.82rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.opt.ok{border-color:var(--green);background:var(--glt);}
+.opt.ok .ltr{background:var(--green);}
+.opt.ko{border-color:var(--red);background:var(--rlt);}
+.opt.ko .ltr{background:var(--red);}
+.opt.sok{border-color:#2A7A4B;background:var(--glt);opacity:.8;}
+.opt.sok .ltr{background:#2A7A4B;color:#fff;}
+/* feedback */
+#fb{margin-top:12px;padding:11px 14px;border-radius:9px;font-size:.87rem;line-height:1.5;display:none;}
+#fb.ok{background:var(--glt);color:#14532d;border-left:4px solid var(--green);display:block;}
+#fb.ko{background:var(--rlt);color:#7f1d1d;border-left:4px solid var(--red);display:block;}
+/* next btn */
+#btnnxt{width:100%;margin-top:14px;background:var(--indigo);color:#fff;border:none;padding:13px;border-radius:var(--r);font-family:"DM Sans",sans-serif;font-size:.95rem;font-weight:700;cursor:pointer;display:none;transition:background .15s;}
+#btnnxt:hover{background:var(--violet);}
+/* results */
+.reshero{background:linear-gradient(135deg,var(--dk),var(--indigo));border-radius:var(--r);padding:28px 20px;color:#fff;text-align:center;margin-bottom:16px;}
+.sccircle{width:100px;height:100px;border-radius:50%;border:4px solid rgba(255,255,255,.4);display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0 auto 12px;}
+.scnum{font-family:"Playfair Display",serif;font-size:2.2rem;color:#fff;line-height:1;}
+.scden{font-size:.8rem;color:var(--lilac);}
+.restit{font-family:"Playfair Display",serif;font-size:1.2rem;margin-bottom:4px;}
+.ressub{font-size:.85rem;color:var(--lilac);}
+/* theme bars */
+.brow{margin-bottom:11px;}
+.browtop{display:flex;justify-content:space-between;margin-bottom:3px;}
+.browlbl{font-size:.83rem;font-weight:600;}
+.browsc{font-size:.8rem;color:var(--muted);}
+.btrack{height:7px;background:var(--bord);border-radius:20px;overflow:hidden;}
+.bfill{height:100%;border-radius:20px;}
+.bfill.g{background:linear-gradient(90deg,var(--green),#3EA065);}
+.bfill.m{background:linear-gradient(90deg,var(--amber),#E8A83E);}
+.bfill.l{background:linear-gradient(90deg,var(--red),#D05050);}
+/* recap */
+.rrow{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid var(--bord);font-size:.82rem;align-items:flex-start;}
+.rrow:last-child{border-bottom:none;}
+.rq{flex:1;}
+.rans{font-size:.79rem;margin-top:2px;}
+.okw{color:var(--green);font-weight:600;}
+.kow{color:var(--red);}
+.cw{color:var(--green);font-weight:600;}
+/* result btns */
+#btnemail{width:100%;background:var(--indigo);color:#fff;border:none;padding:13px;border-radius:var(--r);font-family:"DM Sans",sans-serif;font-size:.94rem;font-weight:700;cursor:pointer;margin-bottom:9px;transition:background .15s;}
+#btnemail:hover{background:var(--violet);}
+#btnrestart{width:100%;background:var(--cream);color:var(--indigo);border:1.5px solid var(--bord);padding:11px;border-radius:var(--r);font-family:"DM Sans",sans-serif;font-size:.91rem;font-weight:600;cursor:pointer;transition:background .15s;}
+#btnrestart:hover{background:var(--lilac);}
+@media(max-width:500px){.ht h1{font-size:1rem;}main{padding:14px 10px 32px;}#qtext{font-size:.97rem;}.opt{font-size:.88rem;}}
+</style>
+</head>
+<body>
+<header>
+  <div class="hl">🏢</div>
+  <div class="ht">
+    <h1>Le Subjonctif au Travail</h1>
+    <p>Quiz de français · Niveau A2/B1 · Lectio</p>
+  </div>
+  <span class="hb">20 questions</span>
+</header>
+<div id="pw">
+  <div class="pt"><div id="pb" style="width:0%"></div></div>
+  <div class="pi"><span id="ptxt">Q1/20</span><span id="ppct">0%</span></div>
+</div>
+<main>
+
+<!-- ══ ACCUEIL ══ -->
+<div id="shome">
+  <div class="hero">
+    <h2>Le Subjonctif au Travail</h2>
+    <p>Testez votre maîtrise du subjonctif présent dans des situations professionnelles.</p>
+    <div class="pills">
+      <span class="pill">📋 20 questions</span>
+      <span class="pill">🎯 Niveau A2/B1</span>
+      <span class="pill">⏱ ~10 minutes</span>
+    </div>
+  </div>
+
+  <div class="card" style="padding:0;overflow:hidden;">
+    <button type="button" id="gbtn" onclick="tgram()">
+      <span>📖</span> Rappel grammatical — Le subjonctif présent
+      <span class="garr">▶</span>
+    </button>
+    <div id="gbody">
+      <div class="hlb"><strong>Quand utiliser le subjonctif ?</strong> Après des expressions de volonté, d'obligation, de doute et certaines conjonctions.</div>
+      <h4>Expressions déclenchantes</h4>
+      <ul>
+        <li><strong>Volonté :</strong> vouloir que, souhaiter que, exiger que…</li>
+        <li><strong>Obligation :</strong> il faut que, il est nécessaire que, il est important que…</li>
+        <li><strong>Doute :</strong> douter que, ne pas croire que…</li>
+        <li><strong>Concession :</strong> bien que, quoique…</li>
+        <li><strong>But / temps :</strong> pour que, avant que, jusqu'à ce que…</li>
+        <li><strong>Condition :</strong> à condition que, sans que…</li>
+      </ul>
+      <h4>Formation — Verbes réguliers</h4>
+      <table>
+        <tr><th>Pronom</th><th>Terminaison</th><th>Exemple : finir</th></tr>
+        <tr><td>que je / tu</td><td>-e / -es</td><td>que je <strong>finisse</strong></td></tr>
+        <tr><td>qu'il/elle</td><td>-e</td><td>qu'il <strong>finisse</strong></td></tr>
+        <tr><td>que nous</td><td>-ions</td><td>que nous <strong>finissions</strong></td></tr>
+        <tr><td>que vous</td><td>-iez</td><td>que vous <strong>finissiez</strong></td></tr>
+        <tr><td>qu'ils</td><td>-ent</td><td>qu'ils <strong>finissent</strong></td></tr>
+      </table>
+      <h4>Verbes irréguliers essentiels</h4>
+      <table>
+        <tr><th>Infinitif</th><th>que je…</th><th>que nous…</th></tr>
+        <tr><td>être</td><td>sois</td><td>soyons</td></tr>
+        <tr><td>avoir</td><td>aie</td><td>ayons</td></tr>
+        <tr><td>aller</td><td>aille</td><td>allions</td></tr>
+        <tr><td>savoir</td><td>sache</td><td>sachions</td></tr>
+        <tr><td>vouloir</td><td>veuille</td><td>voulions</td></tr>
+        <tr><td>faire</td><td>fasse</td><td>fassions</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 style="font-size:.95rem;font-weight:700;color:var(--indigo);">👤 Vos informations</h3>
+    <div class="nfields">
+      <input type="text" id="iprenom" placeholder="Prénom" autocomplete="given-name">
+      <input type="text" id="inom"    placeholder="Nom de famille" autocomplete="family-name">
+    </div>
+    <div id="nerr">⚠️ Veuillez saisir votre prénom et votre nom avant de commencer.</div>
+  </div>
+
+  <div class="card">
+    <h3 style="font-size:.9rem;font-weight:700;color:var(--indigo);">📚 Thèmes abordés</h3>
+    <div class="thl" id="thlist"></div>
+  </div>
+
+  <button type="button" id="btnstart" onclick="tryStart()">Commencer le quiz →</button>
+</div>
+
+<!-- ══ QUESTION ══ -->
+<div id="squestion" style="display:none">
+  <div class="card">
+    <div class="qmeta">
+      <span class="qbadge" id="qbadge">Q1/20</span>
+      <span class="qthlbl" id="qthlbl"></span>
+    </div>
+    <div id="qtext"></div>
+    <div id="opts"></div>
+    <div id="fb"></div>
+    <button type="button" id="btnnxt" onclick="nextQ()">Continuer →</button>
+  </div>
+</div>
+
+<!-- ══ RÉSULTATS ══ -->
+<div id="sresults" style="display:none">
+  <div class="reshero">
+    <div class="sccircle">
+      <span class="scnum" id="resnum">0</span>
+      <span class="scden">/20</span>
+    </div>
+    <div class="restit" id="restit"></div>
+    <div class="ressub" id="ressub"></div>
+  </div>
+  <div class="card">
+    <h3 style="font-size:.9rem;font-weight:700;color:var(--indigo);margin-bottom:12px;">📊 Résultats par thème</h3>
+    <div id="thbars"></div>
+  </div>
+  <div class="card">
+    <h3 style="font-size:.9rem;font-weight:700;color:var(--indigo);margin-bottom:10px;">📋 Détail des réponses</h3>
+    <div id="recap"></div>
+  </div>
+  <button type="button" id="btnemail"   onclick="doEmail()">📨 Envoyer les résultats au formateur</button>
+  <button type="button" id="btnrestart" onclick="doRestart()">🔄 Recommencer</button>
+</div>
+
+</main>
+<script>
+var QS=[{"th":0,"q":"Le chef exige que vous ___ à l'heure au travail.","o":["arrivez","arriverez","arriviez","arriver"],"a":2,"e":"Après « exiger que » → subjonctif : que vous arriviez."},{"th":0,"q":"Il faut que tu ___ ton rapport avant vendredi.","o":["finisses","finiras","finis","finissez"],"a":0,"e":"« Il faut que » → subjonctif. Radical finiss- + -es : finisses."},{"th":0,"q":"La direction souhaite que nous ___ une réunion demain.","o":["avons","aurons","ayons","avez"],"a":2,"e":"« Souhaiter que » → subjonctif. Avoir est irrégulier : que nous ayons."},{"th":0,"q":"Mon responsable veut que je ___ ce client important.","o":["rappellerai","ai rappelé","rappeler","rappelle"],"a":3,"e":"« Vouloir que » → subjonctif : que je rappelle (1er groupe)."},{"th":0,"q":"Il est nécessaire que chaque agent ___ son badge avant d'entrer.","o":["présentera","présente","présentait","présenter"],"a":1,"e":"« Il est nécessaire que » → subjonctif : que il présente."},{"th":1,"q":"Bien que Paul ___ expérimenté, il doit suivre la formation.","o":["soit","est","était","a été"],"a":0,"e":"« Bien que » (concession) → subjonctif. Être → soit."},{"th":1,"q":"Je doute qu'elle ___ ce poste sans entretien.","o":["obtient","obtienne","obtiendra","a obtenu"],"a":1,"e":"« Douter que » → subjonctif. Obtenir → qu'elle obtienne."},{"th":1,"q":"Nous attendrons jusqu'à ce que le client ___.","o":["confirmera","a confirmé","confirme","confirmer"],"a":2,"e":"« Jusqu'à ce que » → subjonctif : que le client confirme."},{"th":1,"q":"Pour que la réunion ___ productive, préparez vos questions.","o":["est","sera","étant","soit"],"a":3,"e":"« Pour que » (but) → subjonctif. Être → soit."},{"th":1,"q":"À condition que vous ___ les délais, la prime sera versée.","o":["respectez","respectiez","respecterez","respecté"],"a":1,"e":"« À condition que » → subjonctif : que vous respectiez."},{"th":2,"q":"Il faut que vous ___ le dossier avant la réunion.","o":["lisez","lirez","lisiez","lire"],"a":2,"e":"Lire est irrégulier au subjonctif : que vous lisiez."},{"th":2,"q":"Pour que le projet ___ à terme, il faut un bon coordinateur.","o":["aille","va","ira","allait"],"a":0,"e":"Aller est irrégulier : que il/elle aille."},{"th":2,"q":"Avant que tu ___ ce soir, vérifie tes emails.","o":["pars","partes","partiras","partir"],"a":1,"e":"« Avant que » → subjonctif. Partir → que tu partes."},{"th":2,"q":"Il est essentiel que chaque employé ___ le règlement.","o":["sait","saura","savait","sache"],"a":3,"e":"Savoir est irrégulier : que il/elle sache."},{"th":2,"q":"Je souhaite que vous ___ vos objectifs ce trimestre.","o":["atteigniez","atteignez","atteindrez","atteint"],"a":0,"e":"Atteindre au subjonctif : que vous atteigniez."},{"th":3,"q":"La responsable RH veut que les candidats ___ motivés.","o":["sont","soient","seront","ont été"],"a":1,"e":"« Vouloir que » → subjonctif. Être pluriel → soient."},{"th":3,"q":"Sans que le manager le ___, l'équipe a résolu le problème.","o":["sait","savait","saura","sache"],"a":3,"e":"« Sans que » → subjonctif. Savoir → qu'il sache."},{"th":3,"q":"Il vaut mieux que tu ___ en avance pour cet entretien.","o":["viennes","viens","viendras","venir"],"a":0,"e":"« Il vaut mieux que » → subjonctif. Venir → que tu viennes."},{"th":3,"q":"Il est important que tu ___ les consignes de sécurité.","o":["connais","connaîtras","connaisses","connaître"],"a":2,"e":"« Il est important que » → subjonctif : que tu connaisses."},{"th":3,"q":"Je veux que tu ___ ce devis au client cet après-midi.","o":["envoyais","enverras","envoyé","envoies"],"a":3,"e":"« Vouloir que » → subjonctif. Envoyer → que tu envoies."}];
+var TH=[{"ic":"📝","name":"Formation du subjonctif"},{"ic":"🔗","name":"Expressions déclenchantes"},{"ic":"⚙️","name":"Verbes irréguliers"},{"ic":"🏢","name":"Contextes professionnels"}];
+
+var EMAIL  = "r.fabbri@fjt-tarbes.fr";
+var NOM    = "";        /* nom complet de l'apprenant */
+var CUR    = 0;         /* index question en cours    */
+var SCORE  = 0;         /* nombre de bonnes réponses  */
+var DONE   = false;     /* réponse déjà donnée ?       */
+var LOG    = [];        /* tableau des réponses — NE PAS nommer "history" (réservé navigateur) */
+
+/* ── thèmes accueil ── */
+(function(){
+  var ul = document.getElementById("thlist");
+  TH.forEach(function(t){
+    var d = document.createElement("div");
+    d.className = "thr";
+    d.innerHTML = "<span>"+t.ic+"</span><span>"+t.name+"</span><span class='thc'>5 questions</span>";
+    ul.appendChild(d);
+  });
+})();
+
+/* ── navigation ── */
+function goScreen(id){
+  ["shome","squestion","sresults"].forEach(function(s){
+    document.getElementById(s).style.display = "none";
+  });
+  document.getElementById(id).style.display = "block";
+  document.getElementById("pw").style.display = (id === "squestion") ? "block" : "none";
+  window.scrollTo(0,0);
+}
+
+/* ── démarrage ── */
+function tryStart(){
+  var p = document.getElementById("iprenom").value.trim();
+  var n = document.getElementById("inom").value.trim();
+  var e = document.getElementById("nerr");
+  if(!p || p.length < 2 || !n || n.length < 2){
+    e.style.display = "block";
+    document.getElementById("iprenom").focus();
+    return;
+  }
+  e.style.display = "none";
+  NOM = p + " " + n;
+  CUR = 0; SCORE = 0; LOG = [];
+  goScreen("squestion");
+  afficherQ();
+}
+
+/* ── afficher question ── */
+function afficherQ(){
+  DONE = false;
+  var q  = QS[CUR];
+  var th = TH[q.th];
+  var pct = Math.round(CUR / QS.length * 100);
+
+  document.getElementById("pb").style.width    = pct + "%";
+  document.getElementById("ptxt").textContent  = "Q"+(CUR+1)+"/"+QS.length;
+  document.getElementById("ppct").textContent  = pct + "%";
+  document.getElementById("qbadge").textContent = "Q"+(CUR+1)+" / "+QS.length;
+  document.getElementById("qthlbl").textContent = th.ic+" "+th.name;
+  document.getElementById("qtext").innerHTML   = q.q.replace("___","<em>___</em>");
+
+  /* reset feedback */
+  var fb = document.getElementById("fb");
+  fb.className = ""; fb.innerHTML = ""; fb.style.display = "none";
+
+  /* reset bouton suivant */
+  var bn = document.getElementById("btnnxt");
+  bn.style.display = "none";
+  bn.textContent = (CUR < QS.length - 1) ? "Continuer →" : "Voir mes résultats →";
+
+  /* construire les options */
+  var wrap = document.getElementById("opts");
+  wrap.innerHTML = "";
+  ["A","B","C","D"].forEach(function(ltr, i){
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "opt";
+    btn.innerHTML = "<span class='ltr'>"+ltr+"</span><span>"+q.o[i]+"</span>";
+    btn.setAttribute("data-idx", i);
+    btn.onclick = function(){ choisir(i, btn); };
+    wrap.appendChild(btn);
+  });
+}
+
+/* ── choisir une option ── */
+function choisir(idx, btn){
+  if(DONE) return;
+  DONE = true;
+  var q  = QS[CUR];
+  var ok = (idx === q.a);
+  if(ok) SCORE++;
+
+  /* enregistrer dans LOG (pas history !) */
+  LOG.push({ ok: ok, ctxt: q.o[idx], corr: q.o[q.a] });
+
+  /* colorer les options */
+  var toutesOpts = document.getElementById("opts").querySelectorAll(".opt");
+  toutesOpts.forEach(function(b){ b.disabled = true; });
+  btn.classList.add(ok ? "ok" : "ko");
+  if(!ok) toutesOpts[q.a].classList.add("sok");
+
+  /* feedback */
+  var fb = document.getElementById("fb");
+  fb.className = ok ? "ok" : "ko";
+  fb.innerHTML = "<strong>"+(ok ? "✅ Bonne réponse !" : "❌ Mauvaise réponse.")+"</strong> "+q.e;
+
+  /* afficher bouton suivant */
+  document.getElementById("btnnxt").style.display = "block";
+}
+
+/* ── question suivante ── */
+function nextQ(){
+  CUR++;
+  if(CUR >= QS.length) afficherResultats();
+  else afficherQ();
+}
+
+/* ── résultats ── */
+function afficherResultats(){
+  document.getElementById("pb").style.width = "100%";
+  goScreen("sresults");
+
+  var pct = Math.round(SCORE / QS.length * 100);
+  document.getElementById("resnum").textContent = SCORE;
+
+  var tit, sub;
+  if(pct >= 90){ tit="🏆 Excellent !";         sub="Vous maîtrisez très bien le subjonctif au travail."; }
+  else if(pct >= 70){ tit="👍 Bon résultat !";   sub="Quelques points à réviser, vous êtes sur la bonne voie."; }
+  else if(pct >= 50){ tit="📚 Des progrès à faire."; sub="Relisez le rappel et recommencez."; }
+  else{ tit="💪 Continuez !"; sub="Revoyez le rappel grammatical et retentez le quiz."; }
+  document.getElementById("restit").textContent = tit;
+  document.getElementById("ressub").textContent = sub;
+
+  /* barres par thème */
+  var thsc = [0,0,0,0];
+  for(var i=0; i<QS.length; i++){ if(LOG[i] && LOG[i].ok) thsc[QS[i].th]++; }
+  var bars = document.getElementById("thbars");
+  bars.innerHTML = "";
+  TH.forEach(function(t, ti){
+    var s = thsc[ti]; var p = Math.round(s/5*100);
+    var cls = p>=75?"g": p>=50?"m":"l";
+    bars.innerHTML += "<div class='brow'>"
+      +"<div class='browtop'><span class='browlbl'>"+t.ic+" "+t.name+"</span>"
+      +"<span class='browsc'>"+s+"/5</span></div>"
+      +"<div class='btrack'><div class='bfill "+cls+"' style='width:"+p+"%'></div></div></div>";
+  });
+
+  /* récap */
+  var rc = document.getElementById("recap");
+  rc.innerHTML = "";
+  LOG.forEach(function(h, i){
+    var d = document.createElement("div");
+    d.className = "rrow";
+    var ans = h.ok
+      ? "<span class='okw'>✓ "+h.ctxt+"</span>"
+      : "<span class='kow'>✗ "+h.ctxt+"</span> → <span class='cw'>"+h.corr+"</span>";
+    d.innerHTML = "<span>"+(h.ok?"✅":"❌")+"</span>"
+      +"<div class='rq'><div>"+QS[i].q.replace("___","<em>___</em>")+"</div>"
+      +"<div class='rans'>"+ans+"</div></div>";
+    rc.appendChild(d);
+  });
+}
+
+/* ── email ── */
+function doEmail(){
+  var pct = Math.round(SCORE/QS.length*100);
+  var errs = LOG.map(function(h,i){
+    return h.ok ? null : "Q"+(i+1)+": "+QS[i].q+" → "+h.ctxt+" / attendu : "+h.corr;
+  }).filter(Boolean).join("\n");
+  var thsc = [0,0,0,0];
+  for(var i=0;i<QS.length;i++){ if(LOG[i]&&LOG[i].ok) thsc[QS[i].th]++; }
+  var body = "Résultats – Quiz Subjonctif A2/B1 · Lectio\n\n"
+    +"Apprenant : "+NOM+"\nScore : "+SCORE+"/20 ("+pct+"%)\n\nThèmes :\n"
+    +TH.map(function(t,ti){ return "  "+t.name+" : "+thsc[ti]+"/5"; }).join("\n")
+    +"\n\n"+(errs?"Erreurs :\n"+errs:"Score parfait !");
+  window.location.href = "mailto:"+EMAIL
+    +"?subject="+encodeURIComponent("[Quiz Subjonctif A2/B1] "+NOM+" – "+pct+"%")
+    +"&body="+encodeURIComponent(body);
+}
+
+/* ── recommencer ── */
+function doRestart(){
+  CUR=0; SCORE=0; LOG=[]; DONE=false;
+  document.getElementById("iprenom").value = "";
+  document.getElementById("inom").value    = "";
+  document.getElementById("pb").style.width = "0%";
+  goScreen("shome");
+}
+
+/* ── rappel grammatical ── */
+function tgram(){
+  var b   = document.getElementById("gbody");
+  var btn = document.getElementById("gbtn");
+  var open = (b.style.display !== "block");
+  b.style.display = open ? "block" : "none";
+  btn.classList.toggle("open", open);
+}
+</script>
+</body>
+</html>
